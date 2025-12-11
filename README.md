@@ -247,5 +247,20 @@ cd /path/to/llvm-project/build
 ./bin/llvm-lit -v ../clang/test/CodeGen/X86/<test-file>.c
 ```
 
+## File Structure
+
+```
+Clmul Fuzzer/
+├── generate_pclmul_fuzz_tests.swift            # Generator script (256/512-bit)
+├── convert_runtime_values_to_constexpr.swift    # Converter script
+├── test_output_512_runtime.cpp                 # Generated 512-bit test code
+├── test_output_256_runtime.cpp                 # Generated 256-bit test code
+├── runtime_results.txt                         # Runtime results
+├── vpclmulqdq_tests.txt                        # Converted constexpr tests (512-bit)
+├── pclmul_tests.txt                            # Converted constexpr tests (256-bit)
+└── vpclmulqdq_test_report.xlsx                 # Excel report (optional)
+```
+
+---
 
 
